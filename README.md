@@ -28,7 +28,37 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, original;
+    int binary[32];
+    int i = 0;
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
+    original = num;
+    // Handle the case when the input is 0
+    if (num == 0) {
+        printf("Binary equivalent of 0: 0\n");
+        return 0;
+    }
+    // Store binary remainders in an array
+    while (num > 0) {
+        binary[i] = num % 2;
+        num = num / 2;
+        i++;
+    }
+    // Print the binary array in reverse order
+    printf("Binary equivalent of %d: ", original);
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%d", binary[j]);
+    }
+    printf("\n");
+    return 0;
+}
 # Output:
+<img width="290" height="60" alt="image" src="https://github.com/user-attachments/assets/acd32fe7-a509-4b37-b087-709e28f9b6eb" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +97,52 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int rows, cols, i, j, k;
+    int matrix[10][10];
+    int found = 0;
+    printf("Enter the number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+    printf("Enter the elements of the matrix:\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    // Check each row for a potential saddle point
+    for (i = 0; i < rows; i++) {
+        // Find the minimum element in the current row
+        int rowMin = matrix[i][0];
+        int colIndex = 0;
+        for (j = 1; j < cols; j++) {
+            if (matrix[i][j] < rowMin) {
+                rowMin = matrix[i][j];
+                colIndex = j;
+            }
+        }
+        // Check if rowMin is the maximum element in its column
+        int isMaxInCol = 1;
+        for (k = 0; k < rows; k++) {
+            if (matrix[k][colIndex] > rowMin) {
+                isMaxInCol = 0;
+                break;
+            }
+        }
+        if (isMaxInCol) {
+            printf("Saddle point found at position (%d, %d) with value: %d\n", i, colIndex, rowMin);
+            found = 1;
+        }
+    }
+    if (!found) {
+        printf("No saddle point exists in the given matrix.\n");
+    }
+    return 0;
+}
 # Output:
+<img width="361" height="233" alt="image" src="https://github.com/user-attachments/assets/3ed6f20a-855e-406d-9999-e25fec1934a5" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +176,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100], temp;
+    int i, j;
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    // Remove trailing newline character if present
+    str[strcspn(str, "\n")] = '\0';
+    i = 0;
+    j = strlen(str) - 1;
+    // Swap characters from both ends moving toward the center
+    while (i < j) {
+        temp = str[i];
+        str[i] = str[j];
+        str[j] = temp;
+        i++;
+        j--;
+    }
+    printf("Reversed string: %s\n", str);
+    return 0;
+}
 # Output:
+<img width="226" height="67" alt="image" src="https://github.com/user-attachments/assets/bdf6a926-6180-4761-b271-7275b6566288" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +235,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100];
+    int freq[256] = {0};
+    int i;
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    // Remove trailing newline character if present
+    str[strcspn(str, "\n")] = '\0';
+    // Count the frequency of each character
+    for (i = 0; str[i] != '\0'; i++) {
+        freq[(unsigned char)str[i]]++;
+    }
+    // Display the frequency of each unique character
+    printf("\nCharacter frequencies:\n");
+    for (i = 0; i < 256; i++) {
+        if (freq[i] != 0) {
+            printf("'%c' : %d\n", i, freq[i]);
+        }
+    }
+    return 0;
+}
 # Output:
+<img width="271" height="296" alt="image" src="https://github.com/user-attachments/assets/b05509bd-7804-4bb1-a82f-cb9fe4c55d83" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +295,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[500];
+    char words[100][100];
+    int wordCount = 0;
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    // Remove trailing newline character if present
+    str[strcspn(str, "\n")] = '\0';
+    // Split string into words using space as delimiter
+    char *token = strtok(str, " \t");
+    while (token != NULL) {
+        int isDuplicate = 0;
+        // Check if this word has already been stored
+        for (int i = 0; i < wordCount; i++) {
+            if (strcmp(words[i], token) == 0) {
+                isDuplicate = 1;
+                break;
+            }
+        }
+        if (!isDuplicate) {
+            strcpy(words[wordCount], token);
+            wordCount++;
+        }
+        token = strtok(NULL, " \t");
+    }
+    // Display the string with unique words
+    printf("String after removing duplicate words: ");
+    for (int i = 0; i < wordCount; i++) {
+        printf("%s", words[i]);
+        if (i < wordCount - 1) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+    return 0;
+}
 # Output:
+<img width="376" height="126" alt="image" src="https://github.com/user-attachments/assets/7d2497ac-f177-46e6-b76c-91b93650fa32" />
+# Result: 
+Thus, the program was implemented and executed successfully, and the required output was obtained.
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
